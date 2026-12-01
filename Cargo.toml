@@ -1,0 +1,37 @@
+[package]
+name = "ufile"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Native Rust SDK for UCloud UFile (US3) object storage"
+license = "Apache-2.0"
+repository = "https://github.com/chennqqi/ufile-rust"
+readme = "README.md"
+keywords = ["ucloud", "ufile", "us3", "object-storage", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[dependencies]
+base64 = "0.22"
+bytes = "1"
+futures-util = "0.3"
+hex = "0.4"
+hmac = "0.12"
+md-5 = "0.10"
+percent-encoding = "2"
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "multipart",
+    "rustls-tls",
+    "stream",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "rt", "sync"] }
+tokio-util = { version = "0.7", features = ["io"] }
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
